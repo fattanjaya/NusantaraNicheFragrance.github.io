@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Ganti judul ini dengan nama domain Anda saat peluncuran -->
+    <title>ÉLÉGANCE | Parfum Niche Mewah</title>
+    
+    <!-- Google Fonts (Playfair Display for Serifs - Luxury/Roja, Inter for Sans - Clean/Xerjoff) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- [PERBAIKAN] 1. Muat Skrip Tailwind UTAMA DULU, dan tambahkan plugin 'forms' -->
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+
+    <!-- [PERBAIKAN] 2. Definisikan Config SETELAH skrip utama dimuat -->
+    <!-- Tailwind Config Kustom (Tema Emas & Font) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        'brand-gold': {
+                            300: '#e6d6b8',
+                            400: '#c9a87a', // Emas Utama
+                            500: '#b8956a',
+                        },
+                        'brand-red': '#8B0000', // Sentuhan Roja Dove (Merah Marun)
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards', // Durasi diperpanjang sedikit
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite', // Untuk Chatbot
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        pulse: {
+                            '0%, 100%': { opacity: 1 },
+                            '50%': { opacity: .5 },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+
+    <!-- CSS Kustom untuk Efek Megah -->
+    <style>
+        /* Mengubah warna scrollbar menjadi gelap dengan thumb emas */
+        body::-webkit-scrollbar {
+            width: 8px;
+        }
+        body::-webkit-scrollbar-track {
+            background: #111111;
+        }
+        body::-webkit-scrollbar-thumb {
+            background-color: #c9a87a;
+            border-radius: 20px;
+            border: 2px solid #111111;
+        }
+
+        /* Efek Galaksi Latar Belakang yang Lebih Mewah */
+        #night-sky-background {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            /* GRADIENT GALAKSI UNGU YANG LEBIH KAYA */
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(138, 43, 226, 0.3) 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 80%, rgba(75, 0, 130, 0.25) 0%, transparent 40%),
+                radial-gradient(ellipse at 40% 40%, rgba(218, 112, 214, 0.2) 0%, transparent 40%),
+                radial-gradient(ellipse at 60% 60%, rgba(147, 112, 219, 0.25) 0%, transparent 40%),
+                radial-gradient(ellipse at bottom, #1a0630 0%, #0d001a 70%, #000000 100%);
+            z-index: -1;
+            overflow: hidden;
+            opacity: 1;
+        }
+        
+        /* Lapisan Nebula yang Lebih Dinamis */
+        #night-sky-background::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 200%; height: 200%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(201, 168, 122, 0.1) 0%, transparent 10%),
+                radial-gradient(circle at 70% 70%, rgba(138, 43, 226, 0.15) 0%, transparent 15%),
+                radial-gradient(circle at 50% 20%, rgba(75, 0, 130, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 20% 80%, rgba(218, 112, 214, 0.1) 0%, transparent 12%);
+            animation: rotateGalaxy 180s linear infinite;
+        }
+
+        #night-sky-background::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 60% 40%, rgba(201, 168, 122, 0.05) 0%, transparent 8%),
+                radial-gradient(circle at 40% 60%, rgba(255, 215, 0, 0.03) 0%, transparent 6%);
+            animation: pulseGalaxy 20s ease-in-out infinite alternate;
+        }
+
+        /* Bintang dengan variasi yang lebih kaya */
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle var(--twinkle-duration) infinite alternate;
+        }
+
+        /* Bintang kecil */
+        .star.small {
+            width: 1px;
+            height: 1px;
+            background: #ffffff;
+            box-shadow: 0 0 3px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Bintang sedang */
+        .star.medium {
+            width: 2px;
+            height: 2px;
+            background: #fffedf;
+            box-shadow: 0 0 6px 2px rgba(255, 254, 223, 0.7);
+        }
+
+        /* Bintang besar (lebih terang) */
+        .star.large {
+            width: 3px;
+            height: 3px;
+            background: #ffeb3b;
+            box-shadow: 0 0 10px 3px rgba(255, 235, 59, 0.6);
+        }
+
+        /* Bintang emas khusus */
+        .star.gold {
+            width: 2px;
+            height: 2px;
+            background: #ffd700;
+            box-shadow: 0 0 8px 2px rgba(255, 215, 0, 0.8);
+        }
+
+        /* Bintang jatuh yang lebih dramatis */
+        .shooting-star {
+            position: absolute;
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                rgba(255, 255, 255, 0) 0%, 
+                rgba(255, 255, 255, 1) 30%, 
+                rgba(201, 168, 122, 1) 70%, 
+                rgba(255, 215, 0, 0) 100%);
+            border-radius: 50%;
+            filter: blur(1px);
+            transform: rotate(-45deg);
+            animation: shootingStar var(--shooting-duration) linear infinite;
+            opacity: 0;
+        }
+
+        /* Efek tail untuk shooting star */
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                rgba(201, 168, 122, 0.8) 0%, 
+                rgba(255, 215, 0, 0.4) 30%, 
+                rgba(255, 255, 255, 0) 100%);
+            border-radius: 50%;
+            filter: blur(2px);
+        }
+
+        /* Keyframes yang diperbarui */
+        @keyframes rotateGalaxy {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes pulseGalaxy {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.7; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { 
+                opacity: 0.1;
+                transform: scale(0.8);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes shootingStar {
+            0% { 
+                transform: translateX(-100px) translateY(-100px) rotate(-45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(calc(100vw + 100px)) translateY(calc(100vh + 100px)) rotate(-45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Konstelasi bintang khusus */
+        .constellation {
+            position: absolute;
+            opacity: 0.1;
+        }
+
+        .constellation-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201, 168, 122, 0.5), transparent);
+            transform-origin: left center;
+        }
+
+        /* Keyframes untuk Hero Section "Ken Burns" Effect */
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1.1) translate(0, 0);
+            }
+            100% {
+                transform: scale(1) translate(-2%, -2%);
+            }
+        }
+        .hero-bg-image {
+            /* Menerapkan animasi Ken Burns */
+            animation: kenBurns 30s infinite alternate ease-in-out;
+        }
+
+
+        /* Styling kustom untuk FAQ agar mewah */
+        details {
+            background-color: #1f1f1f; /* zinc-800 */
+            border: 1px solid rgba(201, 168, 122, 0.2); /* border-brand-gold-400/20 */
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            transition: background-color 0.2s;
+        }
+        details:hover {
+            background-color: #2a2a2a;
+        }
+        details summary {
+            padding: 1rem;
+            cursor: pointer;
+            font-size: 1.125rem; /* text-xl */
+            font-weight: 600; /* semibold */
+            color: #c9a87a; /* text-brand-gold-400 */
+            list-style: none; /* Hapus panah default */
+            position: relative;
+            outline: none;
+        }
+        details summary::after { /* Penanda + kustom */
+            content: '+';
+            position: absolute;
+            right: 1rem;
+            font-size: 1.5rem;
+            font-weight: 300;
+            transition: transform 0.2s ease-in-out;
+        }
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+        details div {
+            padding: 0 1rem 1rem 1rem;
+            color: #d1d5db; /* text-gray-300 */
+            border-top: 1px solid rgba(201, 168, 122, 0.1);
+            margin-top: 0.5rem;
+            animation: fadeInUp 0.4s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-black text-gray-200 font-sans">
+    
+    <!-- Background Bintang -->
+    <div id="night-sky-background"></div>
+
+    <!-- NOTIFICATION SYSTEM -->
+    <div id="notification" class="fixed top-20 right-4 z-50 bg-zinc-900 text-white px-6 py-3 rounded-lg shadow-xl border border-brand-gold-400/20 max-w-sm opacity-0 translate-x-full transition-all duration-500"></div>
+
+    <!-- HEADER (Navigation Bar) -->
+    <header id="main-header" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 py-5 bg-black/70 backdrop-blur-sm border-b border-brand-gold-400/10">
+        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo Mewah -->
+            <button onclick="showPage('beranda')" class="text-3xl font-serif font-bold text-brand-gold-400 tracking-widest hover:text-brand-gold-300 transition-colors">ÉLÉGANCE</button>
+            
+            <!-- Menu Navigasi (Roja Clean Structure) -->
+            <nav class="hidden md:flex space-x-8 uppercase text-sm font-semibold tracking-wider">
+                <button onclick="showPage('beranda')" class="text-white hover:text-brand-gold-400 transition-colors">Beranda</button>
+                <button onclick="showPage('produk')" class="text-white hover:text-brand-gold-400 transition-colors">Koleksi</button>
+                <button onclick="showPage('wishlist')" class="text-white hover:text-brand-gold-400 transition-colors">Wishlist</button>
+                <button onclick="showPage('faq')" class="text-white hover:text-brand-gold-400 transition-colors">FAQ</button>
+            </nav>
+            
+            <!-- Search & Icons -->
+            <div class="flex space-x-6 items-center">
+                <!-- Search Icon (Pencarian Canggih) -->
+                <button onclick="toggleSearchModal()" class="text-white hover:text-brand-gold-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                </button>
+
+                <!-- Cart Icon -->
+                <button onclick="showPage('cart')" class="relative text-white hover:text-brand-gold-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-brand-red text-xs w-5 h-5 flex items-center justify-center rounded-full font-bold">0</span>
+                </button>
+                <!-- Wishlist Icon (Mobile View) -->
+                <button onclick="showPage('wishlist')" class="md:hidden text-white hover:text-brand-gold-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEARCH MODAL (Simulasi Pencarian Canggih) -->
+    <div id="search-modal" class="fixed top-0 left-0 w-full h-full bg-black/90 backdrop-blur-sm z-50 flex flex-col pt-24 hidden">
+        <button onclick="toggleSearchModal()" class="absolute top-6 right-8 text-gray-400 hover:text-white transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+        <div class="container mx-auto px-6 md:px-12 w-full max-w-2xl">
+            <input type="text" id="search-input" oninput="handleSearchInput()" placeholder="Cari parfum, bahan baku, atau koleksi..." class="w-full p-4 text-xl bg-transparent border-b-2 border-brand-gold-400 text-white focus:outline-none placeholder-gray-500">
+            
+            <!-- Autocomplete Results -->
+            <div id="autocomplete-results" class="mt-2 bg-zinc-900 border border-brand-gold-400/30 rounded-lg max-h-60 overflow-y-auto hidden">
+                <!-- Results will be displayed here -->
+            </div>
+            
+            <!-- Popular Filters -->
+            <div class="mt-8">
+                <p class="text-gray-400 uppercase tracking-wider mb-3 text-sm">Pencarian Populer:</p>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="performSearch('Oud')" class="px-4 py-2 bg-zinc-800 text-white rounded-full text-sm hover:bg-brand-gold-400 hover:text-black transition-colors">Oud</button>
+                    <button onclick="performSearch('Vetiver')" class="px-4 py-2 bg-zinc-800 text-white rounded-full text-sm hover:bg-brand-gold-400 hover:text-black transition-colors">Vetiver</button>
+                    <button onclick="performSearch('Ambrée')" class="px-4 py-2 bg-zinc-800 text-white rounded-full text-sm hover:bg-brand-gold-400 hover:text-black transition-colors">Ambrée</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="main-content" class="min-h-screen pt-24">
+
+        <!-- ============================================== -->
+        <!-- 1. HALAMAN BERANDA (HOME) - [UPGRADED HERO SECTION] -->
+        <!-- ============================================== -->
+        <div id="beranda" class="page container mx-auto px-6 md:px-12 py-12">
+            
+            <!-- Hero Section: Kemegahan Italia (Xerjoff Style) -->
+            <div id="hero-section" class="h-[75vh] rounded-xl shadow-2xl p-10 relative overflow-hidden">
+                <!-- [BARU] Gambar Latar Dinamis (Ken Burns) -->
+                <img src="https://images.unsplash.com/photo-1541604115160-5d6664903565?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                     alt="Luxury perfume display"
+                     class="absolute inset-0 w-full h-full object-cover hero-bg-image">
+                
+                <!-- Overlay Gelap -->
+                <div class="absolute inset-0 bg-black/50"></div>
+                
+                <!-- [BARU] Konten Teks (Untuk Parallax Mouse) -->
+                <div id="hero-content" class="relative z-10 flex flex-col items-center justify-center h-full text-center transition-transform duration-300 ease-out" style="transform: translate(0px, 0px);">
+                    
+                    <!-- [BARU] Teks Sambutan (Staggered Animation) -->
+                    <p class="text-xl text-brand-gold-400 font-serif mb-3 tracking-widest uppercase animate-fade-in-up" style="animation-delay: 200ms;">
+                        ÉLÉGANCE
+                    </p>
+                    <h1 class="text-7xl md:text-8xl font-serif font-extrabold text-white leading-tight mb-6 drop-shadow-lg animate-fade-in-up" style="animation-delay: 400ms;">
+                        Symphony of <br><span class="text-brand-gold-400">Scents</span>
+                    </h1>
+                    <p class="text-lg text-gray-300 max-w-2xl mx-auto mb-8 animate-fade-in-up" style="animation-delay: 600ms;">
+                        Temukan koleksi parfum niche paling eksklusif, dibuat dengan bahan baku langka dan presisi setingkat mahakarya seni.
+                    </p>
+                    
+                    <!-- [BARU] Tombol CTA (Staggered Animation) -->
+                    <button onclick="showPage('produk')" class="px-10 py-4 bg-brand-gold-400 text-black rounded-full text-lg font-semibold uppercase tracking-wider hover:bg-brand-gold-300 transition-colors shadow-xl animate-fade-in-up" style="animation-delay: 800ms;">
+                        Jelajahi Koleksi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Koleksi Unggulan -->
+            <div class="mt-16 text-center animate-fade-in-up" style="animation-delay: 1000ms;">
+                <h2 class="text-4xl font-serif text-brand-gold-400 mb-10 border-b border-brand-gold-400/20 pb-4">Mahakarya Abadi</h2>
+                <div id="unggulan-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Produk Unggulan akan diisi oleh JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 2. HALAMAN PRODUK (KOLEKSI) -->
+        <!-- ============================================== -->
+        <div id="produk" class="page hidden container mx-auto px-6 md:px-12 py-12 animate-fade-in-up">
+            <h1 class="text-5xl font-serif font-bold text-brand-gold-400 mb-10 border-b border-brand-gold-400/30 pb-4">Seluruh Koleksi ÉLÉGANCE</h1>
+            
+            <!-- Filter / Kategori (Roja Olfactive Structure) -->
+            <div class="flex flex-wrap gap-3 mb-8 text-sm uppercase font-semibold">
+                <button class="filter-btn px-4 py-2 bg-brand-gold-400 text-black rounded-full hover:bg-brand-gold-300 transition-colors" data-filter="all">Semua</button>
+                <button class="filter-btn px-4 py-2 bg-zinc-800 text-white rounded-full hover:bg-brand-gold-400 hover:text-black transition-colors" data-filter="Ambrée">Ambrée</button>
+                <button class="filter-btn px-4 py-2 bg-zinc-800 text-white rounded-full hover:bg-brand-gold-400 hover:text-black transition-colors" data-filter="Chypré">Chypré</button>
+                <button class="filter-btn px-4 py-2 bg-zinc-800 text-white rounded-full hover:bg-brand-gold-400 hover:text-black transition-colors" data-filter="Floral">Floral</button>
+                <button class="filter-btn px-4 py-2 bg-zinc-800 text-white rounded-full hover:bg-brand-gold-400 hover:text-black transition-colors" data-filter="Musk">Musk</button>
+                <button class="filter-btn px-4 py-2 bg-zinc-800 text-white rounded-full hover:bg-brand-gold-400 hover:text-black transition-colors" data-filter="Oud">Oud</button>
+            </div>
+
+            <!-- Daftar Produk -->
+            <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Produk akan di-render di sini oleh JS -->
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 3. MODAL DETAIL PRODUK (Xerjoff Visual Detail) -->
+        <!-- (Penambahan Ulasan Pelanggan dan Trust Badges) -->
+        <!-- ============================================== -->
+        <div id="product-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+            <div class="bg-zinc-900 rounded-xl max-w-5xl w-full p-6 md:p-10 shadow-2xl border border-brand-gold-400/30 relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+                
+                <div id="modal-content-container" class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <!-- Image & Trust Signals -->
+                    <div class="relative">
+                        <img id="modal-image" src="" alt="Parfum" class="w-full h-auto object-cover rounded-lg mb-4 shadow-xl">
+                        <!-- Trust Badges -->
+                        <div class="flex justify-around mt-4 p-3 bg-zinc-800 rounded-lg text-sm text-brand-gold-400">
+                            <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg> Pembayaran Aman</span>
+                            <span class="flex items-center"><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg> Jaminan 7 Hari</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Detail & Reviews -->
+                    <div>
+                        <h2 id="modal-name" class="text-4xl font-serif font-bold text-brand-gold-400 mb-2"></h2>
+                        <p id="modal-category" class="text-sm uppercase tracking-wider text-gray-400 mb-1"></p>
+                        
+                        <!-- Rating Simulation -->
+                        <div id="modal-rating" class="flex items-center mb-4">
+                            <!-- Stars will be inserted by JS -->
+                            <span class="ml-2 text-sm text-gray-400">(4.8 / 5 dari 128 Ulasan)</span>
+                        </div>
+                        
+                        <p id="modal-price" class="text-2xl font-bold text-white mb-6"></p>
+                        
+                        <p id="modal-description" class="text-gray-400 mb-6"></p>
+                        
+                        <!-- Notes Section (Parallax Concept - Simplified for Modal) -->
+                        <div class="space-y-3 p-4 bg-zinc-800 rounded-lg border border-zinc-700">
+                            <h3 class="text-lg font-semibold text-brand-gold-400">Komposisi Aroma</h3>
+                            <p class="text-sm"><span class="font-bold">Top Notes:</span> <span id="modal-notes-top"></span></p>
+                            <p class="text-sm"><span class="font-bold">Middle Notes:</span> <span id="modal-notes-middle"></span></p>
+                            <p class="text-sm"><span class="font-bold">Base Notes:</span> <span id="modal-notes-base"></span></p>
+                        </div>
+                        
+                        <div class="flex space-x-4 mt-6">
+                            <!-- Tombol Add to Cart -->
+                            <button onclick="addToCart(currentProductModal.id)" class="flex-1 px-6 py-3 bg-brand-gold-400 text-black rounded-full font-semibold hover:bg-brand-gold-300 transition-colors shadow-md">
+                                Tambahkan ke Keranjang
+                            </button>
+                            <!-- Tombol Wishlist -->
+                            <button id="modal-wishlist-btn" onclick="toggleWishlist(currentProductModal.id)" class="text-gray-400 hover:text-red-500 transition-colors p-3 rounded-full border border-zinc-700 hover:border-red-500">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review Section (Tambahan Baru) -->
+                <div class="mt-10 border-t border-zinc-800 pt-8">
+                    <h3 class="text-2xl font-serif font-bold text-brand-gold-400 mb-4">Ulasan Pelanggan</h3>
+                    <div class="space-y-4 max-h-48 overflow-y-auto pr-2">
+                        <!-- Ulasan Simulasi -->
+                        <div class="p-3 bg-zinc-800 rounded-lg">
+                            <div class="flex items-center mb-1">
+                                <span class="text-yellow-500">★★★★★</span>
+                                <span class="text-sm text-gray-400 ml-3 font-semibold">Bambang S.</span>
+                            </div>
+                            <p class="text-gray-300 text-sm italic">"Parfum Oud terbaik yang pernah saya coba. Tahan lama dan aroma kemewahan yang sulit ditandingi."</p>
+                        </div>
+                        <div class="p-3 bg-zinc-800 rounded-lg">
+                            <div class="flex items-center mb-1">
+                                <span class="text-yellow-500">★★★★☆</span>
+                                <span class="text-sm text-gray-400 ml-3 font-semibold">Risa A.</span>
+                            </div>
+                            <p class="text-gray-300 text-sm italic">"Velvet Gardenia sungguh menawan, cocok untuk acara formal. Pengiriman Royal Messenger sangat cepat!"</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 4. HALAMAN CART (KERANJANG BELANJA) -->
+        <!-- ============================================== -->
+        <div id="cart" class="page hidden container mx-auto px-6 md:px-12 py-12 animate-fade-in-up">
+            <h1 class="text-5xl font-serif font-bold text-brand-gold-400 mb-10 border-b border-brand-gold-400/30 pb-4">Keranjang Anda</h1>
+            
+            <div id="cart-items" class="space-y-6">
+                <!-- Item Keranjang akan di-render di sini -->
+            </div>
+
+            <p id="empty-cart-message" class="text-gray-500 text-center py-10 hidden">Keranjang Anda masih kosong, saatnya menemukan aroma mewah Anda!</p>
+
+            <div id="cart-summary" class="max-w-4xl mx-auto mt-8 p-6 bg-zinc-900 rounded-xl shadow-xl border border-brand-gold-400/30">
+                <div class="flex justify-between text-xl font-semibold mb-4 text-white">
+                    <span>Subtotal:</span>
+                    <span id="cart-subtotal" class="text-brand-gold-400">Rp 0</span>
+                </div>
+                <!-- Transparansi Biaya Kirim -->
+                <p class="text-sm text-gray-300 mb-2 flex justify-between">
+                    <span>Perkiraan Biaya Pengiriman:</span> 
+                    <span class="font-semibold text-brand-gold-300">Dihitung saat Checkout</span>
+                </p>
+                <p class="text-sm text-gray-500 mb-6 border-b border-zinc-800 pb-4">
+                    Biaya pengiriman dan pajak akan dihitung di proses checkout.
+                    <span class="text-green-500 ml-2">Gratis Pengiriman untuk order di atas Rp 5.000.000!</span>
+                </p>
+
+                <div class="text-right">
+                    <button onclick="startCheckout()" class="px-8 py-3 text-lg uppercase tracking-wider font-semibold bg-brand-gold-400 text-black rounded-full shadow-lg hover:bg-brand-gold-300 transition-all">Lanjut ke Checkout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 5. HALAMAN WISHLIST -->
+        <!-- ============================================== -->
+        <div id="wishlist" class="page hidden container mx-auto px-6 md:px-12 py-12 animate-fade-in-up">
+            <h1 class="text-5xl font-serif font-bold text-brand-gold-400 mb-10 border-b border-brand-gold-400/30 pb-4">Wishlist (Daftar Keinginan)</h1>
+            
+            <div id="wishlist-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Produk Wishlist akan di-render di sini -->
+            </div>
+
+            <p id="empty-wishlist-message" class="text-gray-500 text-center py-10 hidden">Wishlist Anda kosong. Tambahkan parfum favorit Anda!</p>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 6. HALAMAN CHECKOUT MULTI-STEP -->
+        <!-- (Penambahan Opsi Guest Checkout) -->
+        <!-- ============================================== -->
+        <div id="checkout" class="page hidden px-6 md:px-12 pt-12">
+            <div class="max-w-4xl mx-auto bg-zinc-900 p-8 rounded-xl shadow-2xl border border-brand-gold-400/30">
+                <h1 class="text-4xl font-serif font-bold text-white mb-8 text-center">Penyelesaian Pesanan</h1>
+                
+                <!-- Progress Bar Checkout -->
+                <div class="flex justify-between items-center mb-10">
+                    <div id="step-1-title" class="text-center w-1/4">
+                        <p class="font-semibold text-brand-gold-400">1. Pengiriman</p>
+                        <div class="h-1 w-full bg-brand-gold-400 mt-2 rounded-full"></div>
+                    </div>
+                    <div id="step-2-title" class="text-center w-1/4 text-gray-600">
+                        <p>2. Metode</p>
+                        <div class="h-1 w-full bg-zinc-700 mt-2 rounded-full"></div>
+                    </div>
+                    <div id="step-3-title" class="text-center w-1/4 text-gray-600">
+                        <p>3. Pembayaran</p>
+                        <div class="h-1 w-full bg-zinc-700 mt-2 rounded-full"></div>
+                    </div>
+                    <div id="step-4-title" class="text-center w-1/4 text-gray-600">
+                        <p>4. Konfirmasi</p>
+                        <div class="h-1 w-full bg-zinc-700 mt-2 rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Checkout Steps Container -->
+                <div id="checkout-steps">
+                    <!-- STEP 1: INFORMASI PENGIRIMAN -->
+                    <div id="step-1" class="checkout-step active">
+                        <h2 class="text-3xl font-serif text-white mb-6">Informasi Kontak & Alamat</h2>
+                        <!-- Guest Checkout Info -->
+                        <div class="p-4 bg-zinc-800 rounded-lg mb-6 border border-brand-gold-400/20">
+                            <p class="text-brand-gold-400 font-semibold mb-2">Checkout Cepat (Guest Checkout)</p>
+                            <p class="text-sm text-gray-400">Anda dapat melanjutkan tanpa membuat akun. Akun akan dibuat otomatis saat pesanan dikonfirmasi.</p>
+                        </div>
+                        <form id="shipping-form" class="space-y-4">
+                            <input type="email" id="email" placeholder="Email (Wajib untuk notifikasi)" class="w-full p-3 bg-zinc-800 border border-zinc-700 text-white rounded focus:border-brand-gold-400" required>
+                            <input type="text" id="name" placeholder="Nama Lengkap Penerima" class="w-full p-3 bg-zinc-800 border border-zinc-700 text-white rounded focus:border-brand-gold-400" required>
+                            <textarea id="address" placeholder="Alamat Lengkap (Jl, No. Rumah, Kode Pos)" class="w-full p-3 bg-zinc-800 border border-zinc-700 text-white rounded focus:border-brand-gold-400" rows="3" required></textarea>
+                            <input type="tel" id="phone" placeholder="Nomor Telepon (WhatsApp)" class="w-full p-3 bg-zinc-800 border border-zinc-700 text-white rounded focus:border-brand-gold-400" required>
+                            <button type="button" onclick="goToStep(2)" class="w-full mt-6 px-6 py-3 bg-brand-gold-400 text-black rounded-full font-semibold hover:bg-brand-gold-300 transition-colors">Lanjut ke Metode Pengiriman</button>
+                        </form>
+                    </div>
+
+                    <!-- STEP 2: METODE PENGIRIMAN -->
+                    <div id="step-2" class="checkout-step hidden">
+                        <h2 class="text-3xl font-serif text-white mb-6">Pilih Metode Pengiriman</h2>
+                        <div class="space-y-4">
+                            <!-- Metode Pengiriman -->
+                            <label class="flex items-center space-x-3 p-4 bg-zinc-800 rounded-lg cursor-pointer border border-zinc-700 has-[:checked]:border-brand-gold-400">
+                                <input type="radio" name="shipping-method" value="standard" data-cost="25000" checked class="form-radio text-brand-gold-400 h-5 w-5">
+                                <div class="flex justify-between w-full">
+                                    <span class="font-semibold text-white">Pengiriman Standar (3-5 Hari)</span>
+                                    <span class="text-brand-gold-400 font-bold">Rp 25.000</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 bg-zinc-800 rounded-lg cursor-pointer border border-zinc-700 has-[:checked]:border-brand-gold-400">
+                                <input type="radio" name="shipping-method" value="royal" data-cost="150000" class="form-radio text-brand-gold-400 h-5 w-5">
+                                <div class="flex justify-between w-full">
+                                    <span class="font-semibold text-white">Royal Messenger (1 Hari Kerja)</span>
+                                    <span class="text-brand-gold-400 font-bold">Rp 150.000</span>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="flex justify-between mt-6">
+                            <button type="button" onclick="goToStep(1)" class="px-6 py-3 border border-gray-600 text-gray-300 rounded-full hover:bg-zinc-800 transition-colors">← Kembali</button>
+                            <button type="button" onclick="goToStep(3)" class="px-6 py-3 bg-brand-gold-400 text-black rounded-full font-semibold hover:bg-brand-gold-300 transition-colors">Lanjut ke Pembayaran</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: PEMBAYARAN -->
+                    <div id="step-3" class="checkout-step hidden">
+                        <h2 class="text-3xl font-serif text-white mb-6">Metode Pembayaran</h2>
+                        <div class="space-y-4">
+                            <!-- Pilihan Pembayaran -->
+                            <label class="flex items-center space-x-3 p-4 bg-zinc-800 rounded-lg cursor-pointer border border-zinc-700 has-[:checked]:border-brand-gold-400">
+                                <input type="radio" name="payment-method" value="card" checked class="form-radio text-brand-gold-400 h-5 w-5">
+                                <span class="font-semibold text-white">Kartu Kredit / Debit (Visa/Mastercard)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 bg-zinc-800 rounded-lg cursor-pointer border border-zinc-700 has-[:checked]:border-brand-gold-400">
+                                <input type="radio" name="payment-method" value="bank" class="form-radio text-brand-gold-400 h-5 w-5">
+                                <span class="font-semibold text-white">Transfer Bank (VA BCA/Mandiri)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 bg-zinc-800 rounded-lg cursor-pointer border border-zinc-700 has-[:checked]:border-brand-gold-400">
+                                <input type="radio" name="payment-method" value="ewallet" class="form-radio text-brand-gold-400 h-5 w-5">
+                                <span class="font-semibold text-white">E-Wallet (OVO/Gopay/Dana)</span>
+                            </label>
+                        </div>
+                        <!-- Simulasi form kartu kredit -->
+                        <div id="card-form" class="mt-6 p-4 bg-zinc-700 rounded-lg space-y-3">
+                            <p class="text-brand-gold-400 font-semibold mb-2">Detail Kartu Kredit</p>
+                            <input type="text" placeholder="Nomor Kartu" class="w-full p-3 bg-black border border-zinc-600 text-white rounded">
+                            <div class="flex space-x-3">
+                                <input type="text" placeholder="MM/YY" class="w-1/2 p-3 bg-black border border-zinc-600 text-white rounded">
+                                <input type="text" placeholder="CVC" class="w-1/2 p-3 bg-black border border-zinc-600 text-white rounded">
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between mt-6">
+                            <button type="button" onclick="goToStep(2)" class="px-6 py-3 border border-gray-600 text-gray-300 rounded-full hover:bg-zinc-800 transition-colors">← Kembali</button>
+                            <button type="button" onclick="goToStep(4)" class="px-6 py-3 bg-brand-gold-400 text-black rounded-full font-semibold hover:bg-brand-gold-300 transition-colors">Lanjut ke Review Pesanan</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: REVIEW DAN KONFIRMASI -->
+                    <div id="step-4" class="checkout-step hidden">
+                        <h2 class="text-3xl font-serif text-white mb-6">Review Pesanan Anda</h2>
+
+                        <!-- Summary Pengiriman -->
+                        <div class="bg-zinc-800 p-5 rounded-lg mb-6 border border-brand-gold-400/20">
+                            <h3 class="text-xl font-serif text-brand-gold-400 mb-3">Informasi Pelanggan</h3>
+                            <p class="text-sm text-gray-300 mb-1"><span class="font-semibold">Nama:</span> <span id="review-name"></span></p>
+                            <p class="text-sm text-gray-300 mb-1"><span class="font-semibold">Email:</span> <span id="review-email"></span></p>
+                            <p class="text-sm text-gray-300 mb-1"><span class="font-semibold">Alamat:</span> <span id="review-address"></span></p>
+                            <p class="text-sm text-gray-300 mt-3"><span class="font-semibold">Metode Pembayaran:</span> <span id="review-payment-method" class="text-white font-bold"></span></p>
+                        </div>
+
+                        <!-- Summary Item & Biaya -->
+                        <div class="bg-zinc-800 p-5 rounded-lg mb-6 border border-zinc-700">
+                            <h3 class="text-xl font-serif text-brand-gold-400 mb-4">Ringkasan Biaya</h3>
+                            <div id="review-items" class="space-y-2 mb-4">
+                                <!-- Item list rendered here -->
+                            </div>
+                            <div class="border-t border-zinc-700 pt-3 space-y-2">
+                                <div class="flex justify-between text-sm text-gray-300">
+                                    <span>Subtotal Produk:</span>
+                                    <span id="review-subtotal"></span>
+                                </div>
+                                <div class="flex justify-between text-sm text-gray-300">
+                                    <span>Pengiriman (<span id="review-shipping-type"></span>):</span>
+                                    <span id="review-shipping-cost"></span>
+                                </div>
+                                <div class="flex justify-between text-xl font-bold text-white pt-2 border-t border-zinc-700">
+                                    <span>TOTAL AKHIR:</span>
+                                    <span id="review-total" class="text-brand-gold-400"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between mt-6">
+                            <button type="button" onclick="goToStep(3)" class="px-6 py-3 border border-gray-600 text-gray-300 rounded-full hover:bg-zinc-800 transition-colors">← Kembali</button>
+                            <button type="button" onclick="placeOrder()" class="px-8 py-3 bg-brand-gold-400 text-black rounded-full font-semibold hover:bg-brand-gold-300 transition-colors">Pesan Sekarang</button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5: KONFIRMASI (SUCCESS) -->
+                    <div id="step-5" class="checkout-step hidden text-center p-10">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-brand-gold-400 mx-auto mb-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                        <h2 class="text-4xl font-serif font-bold text-brand-gold-400 mb-4">Pesanan Berhasil!</h2>
+                        <p class="text-lg text-white mb-6">Terima kasih atas pembelian Anda di ÉLÉGANCE. Pesanan Anda akan diproses secepatnya.</p>
+                        <p class="text-gray-400 mb-8">Detail konfirmasi telah dikirimkan ke email Anda: <span id="order-email" class="font-semibold text-brand-gold-300"></span></p>
+                        <button onclick="showPage('beranda')" class="px-8 py-3 bg-brand-gold-400 text-black rounded-full font-semibold hover:bg-brand-gold-300 transition-colors">Kembali ke Beranda</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ============================================== -->
+        <!-- 7. [BARU] HALAMAN FAQ -->
+        <!-- ============================================== -->
+        <div id="faq" class="page hidden container mx-auto px-6 md:px-12 py-12 animate-fade-in-up">
+            <h1 class="text-5xl font-serif font-bold text-brand-gold-400 mb-10 border-b border-brand-gold-400/30 pb-4">Frequently Asked Questions (FAQ)</h1>
+            
+            <div class="max-w-3xl mx-auto">
+                <details>
+                    <summary>Apa itu parfum Niche?</summary>
+                    <div>
+                        <p class="text-gray-300">Parfum niche dibuat oleh artisan perfumer dengan fokus pada bahan baku berkualitas tertinggi dan keunikan aroma. Berbeda dengan parfum desainer yang diproduksi massal, parfum niche diproduksi dalam skala yang lebih kecil dan menawarkan wewangian yang lebih artistik dan personal.</p>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Berapa lama estimasi pengiriman?</summary>
+                    <div>
+                        <p class="text-gray-300">Kami menawarkan dua opsi:</p>
+                        <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                            <li><strong>Pengiriman Standar:</strong> 3-5 hari kerja (Gratis untuk pesanan di atas Rp 5.000.000).</li>
+                            <li><strong>Royal Messenger:</strong> 1 hari kerja (khusus Jabodetabek) dengan kemasan premium.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>Bagaimana kebijakan pengembalian barang?</summary>
+                    <div>
+                        <p class="text-gray-300">Kami menerima pengembalian dalam 7 hari setelah barang diterima, dengan syarat segel belum dibuka dan produk masih dalam kondisi sempurna. Silakan kunjungi halaman <button onclick="showPage('policy')" class="text-brand-gold-400 underline hover:text-white">Kebijakan Pengembalian</button> kami untuk detail lebih lanjut.</p>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>Apakah pembayaran saya aman?</summary>
+                    <div>
+                        <p class="text-gray-300">Ya. Seluruh transaksi di situs kami dienkripsi menggunakan SSL (Secure Sockets Layer). Kami bekerja sama dengan payment gateway terpercaya untuk memastikan data kartu Anda aman dan tidak pernah kami simpan di server kami.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+        
+        <!-- ============================================== -->
+        <!-- 8. [BARU] HALAMAN KEBIJAKAN PENGEMBALIAN -->
+        <!-- ============================================== -->
+        <div id="policy" class="page hidden container mx-auto px-6 md:px-12 py-12 animate-fade-in-up">
+            <h1 class="text-5xl font-serif font-bold text-brand-gold-400 mb-10 border-b border-brand-gold-400/30 pb-4">Kebijakan Pengembalian</h1>
+            
+            <div class="max-w-3xl mx-auto space-y-4 text-gray-300 leading-relaxed">
+                <p>Di ÉLÉGANCE, kepuasan Anda adalah prioritas kami. Kami memahami bahwa memilih parfum adalah pengalaman yang sangat personal. Oleh karena itu, kami menawarkan kebijakan pengembalian yang adil.</p>
+                
+                <h3 class="text-2xl font-serif text-brand-gold-400 pt-4">Syarat Pengembalian</h3>
+                <ul class="list-disc list-inside ml-4 space-y-2">
+                    <li>Pengajuan pengembalian harus dilakukan maksimal <strong>7 (tujuh) hari</strong> setelah produk diterima.</li>
+                    <li>Produk harus dalam kondisi asli, **segel plastik tidak boleh terbuka** atau rusak.</li>
+                    <li>Produk yang telah dibuka atau digunakan tidak dapat dikembalikan demi alasan higienitas.</li>
+                    <li>Biaya pengiriman pengembalian ditanggung oleh pelanggan, kecuali jika terjadi kesalahan pengiriman dari pihak kami.</li>
+                </ul>
+
+                <h3 class="text-2xl font-serif text-brand-gold-400 pt-4">Proses Pengembalian</h3>
+                <ol class="list-decimal list-inside ml-4 space-y-2">
+                    <li>Hubungi tim Customer Service kami melalui email di <a href="mailto:contact@elegance.com" class="text-brand-gold-400 underline">contact@elegance.com</a> dengan subjek "RETUR - [Nomor Pesanan]".</li>
+                    <li>Sertakan video *unboxing* jika terjadi kerusakan.</li>
+                    <li>Setelah pengajuan Anda disetujui, kirimkan produk ke alamat yang akan diinformasikan oleh tim kami.</li>
+                    <li>Pengembalian dana (refund) akan diproses dalam 5-7 hari kerja setelah produk kami terima dan inspeksi.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- ============================================== -->
+        <!-- 9. [BARU] HALAMAN SYARAT & KETENTUAN -->
+        <!-- ============================================== -->
+        <div id="terms" class="page hidden container mx-auto px-6 md:px-12 py-12 animate-fade-in-up">
+            <h1 class="text-5xl font-serif font-bold text-brand-gold-400 mb-10 border-b border-brand-gold-400/30 pb-4">Syarat & Ketentuan</h1>
+            
+            <div class="max-w-3xl mx-auto space-y-4 text-gray-300 leading-relaxed">
+                <p>Selamat datang di situs web ÉLÉGANCE. Dengan mengakses atau menggunakan situs ini, Anda setuju untuk terikat oleh Syarat dan Ketentuan di bawah ini.</p>
+                
+                <h3 class="text-2xl font-serif text-brand-gold-400 pt-4">1. Penggunaan Situs</h3>
+                <p>Anda setuju untuk menggunakan situs ini hanya untuk tujuan yang sah dan sesuai dengan hukum. Anda dilarang memodifikasi, menyalin, mendistribusikan, atau mengeksploitasi konten apa pun di situs ini untuk tujuan komersial tanpa izin tertulis dari kami.</p>
+
+                <h3 class="text-2xl font-serif text-brand-gold-400 pt-4">2. Akurasi Produk</h3>
+                <p>Kami berusaha semaksimal mungkin untuk menampilkan produk seakurat mungkin, termasuk deskripsi, notes, dan gambar. Namun, kami tidak menjamin bahwa deskripsi warna atau konten lain di situs ini sepenuhnya akurat, lengkap, atau bebas dari kesalahan. Perbedaan persepsi aroma dapat terjadi.</p>
+                
+                <h3 class="text-2xl font-serif text-brand-gold-400 pt-4">3. Privasi Data</h3>
+                <p>Kami menghargai privasi Anda. Informasi pribadi yang Anda berikan saat proses checkout, seperti email dan alamat, akan dijaga kerahasiaannya dan hanya digunakan untuk keperluan pemrosesan pesanan dan pengiriman. Kami tidak akan pernah menjual data Anda kepada pihak ketiga.</p>
+                
+                <h3 class="text-2xl font-serif text-brand-gold-400 pt-4">4. Batasan Tanggung Jawab</h3>
+                <p>ÉLÉGANCE tidak bertanggung jawab atas kerusakan apa pun yang timbul dari penggunaan situs ini atau dari produk yang dibeli, di luar dari nilai produk itu sendiri. Kami tidak bertanggung jawab atas reaksi alergi yang mungkin timbul dari penggunaan produk; pelanggan disarankan untuk menguji produk di area kecil kulit terlebih dahulu.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- AI Chatbot (Tambahan Baru) -->
+    <button id="chatbot-toggle" onclick="toggleChatbot()" class="fixed bottom-6 right-6 z-50 p-4 bg-brand-gold-400 text-black rounded-full shadow-2xl hover:bg-brand-gold-300 transition-all animate-pulse-slow">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-2 0c0 .993-.241 1.929-.668 2.766l-3.664-3.664a1 1 0 00-1.414 0l-3.664 3.664c-.427-.837-.668-1.773-.668-2.766a5.996 5.996 0 0110-3.328 1 1 0 00.232 1.66zM10 12a1 1 0 001-1V7a1 1 0 10-2 0v4a1 1 0 001 1z" clip-rule="evenodd" /></svg>
+    </button>
+    <div id="chatbot-window" class="fixed bottom-20 right-6 z-50 w-80 h-96 bg-zinc-900 border border-brand-gold-400/30 rounded-lg shadow-2xl flex flex-col hidden">
+        <div class="p-3 bg-brand-gold-400 text-black font-semibold rounded-t-lg flex justify-between items-center">
+            <span>ÉLÉGANCE AI Assistant</span>
+            <button onclick="toggleChatbot()" class="text-black hover:text-zinc-700 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+            </button>
+        </div>
+        <div id="chatbot-messages" class="flex-1 p-3 overflow-y-auto space-y-3">
+            <!-- Pesan Pembuka -->
+            <div class="text-sm bg-zinc-800 p-2 rounded-lg text-gray-200 self-start">
+                Selamat datang di ÉLÉGANCE. Saya adalah Asisten AI Anda. Ada yang bisa saya bantu terkait produk atau pesanan?
+            </div>
+        </div>
+        <div class="p-3 border-t border-zinc-800 flex">
+            <input type="text" id="chatbot-input" placeholder="Tulis pesan..." class="flex-1 p-2 bg-black border border-zinc-700 text-white rounded-l focus:outline-none">
+            <button onclick="sendChatbotMessage()" class="p-2 bg-brand-gold-400 text-black rounded-r hover:bg-brand-gold-300 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l4.47-1.879 1.966 5.176a1 1 0 001.815.011l1.966-5.176 4.47 1.879a1 1 0 001.169-1.409l-7-14z" /></svg>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- FOOTER (Roja/Xerjoff - E-commerce Structure & Social Media) -->
+    <footer id="footer" class="bg-zinc-900 py-12 mt-20 border-t border-brand-gold-400/10">
+        <div class="container mx-auto px-6 md:px-12">
+            <!-- Trust Section (Tambahan Trust Badges) -->
+            <div class="flex flex-wrap justify-around text-center border-b border-brand-gold-400/10 pb-8 mb-8 text-brand-gold-400">
+                <div class="flex flex-col items-center p-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.27a.997.997 0 00-.007-.008L14 3.787a.999.999 0 00-1.414 0L8 8.373m5.618-4.27a.997.997 0 011.407 0l4.27 4.27a.999.999 0 010 1.414L17 12.373" /></svg>
+                    <span class="text-sm font-semibold">SSL Secured</span>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.866-3.582 7-8 7a8.97 8.97 0 01-2.932-.58c-.122.18-.337.382-.674.524C3.882 18.2 5.86 18.5 8 18.5c4.418 0 8-3.134 8-7s-3.582-7-8-7a8.97 8.97 0 00-2.932-.58c-.122.18-.337.382-.674.524C3.882 18.2 5.86 18.5 8 18.5c4.418 0 8-3.134 8-7s-3.582-7-8-7z" /></svg>
+                    <span class="text-sm font-semibold">Gratis Pengiriman</span>
+                </div>
+                <div class="flex flex-col items-center p-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                    <span class="text-sm font-semibold">Retur Mudah</span>
+                </div>
+            </div>
+
+            <!-- Footer Links -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Kolom 1: Tentang -->
+                <div>
+                    <h4 class="text-xl font-serif text-brand-gold-400 mb-4">ÉLÉGANCE</h4>
+                    <p class="text-sm text-gray-400">Dedikasi kami pada seni parfum niche dan bahan baku paling eksklusif di dunia.</p>
+                </div>
+                <!-- Kolom 2: Layanan Pelanggan -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Layanan</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <!-- [BARU] Tautan fungsional -->
+                        <li><button onclick="showPage('policy')" class="hover:text-brand-gold-400 transition-colors">Kebijakan Pengembalian</button></li>
+                        <li><button onclick="showPage('faq')" class="hover:text-brand-gold-400 transition-colors">FAQ</button></li>
+                        <li><button onclick="showPage('terms')" class="hover:text-brand-gold-400 transition-colors">Syarat & Ketentuan</button></li>
+                    </ul>
+                </div>
+                <!-- Kolom 3: Kontak & Sosial Media -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <!-- Ganti email dan nomor WA sesuai bisnis Anda -->
+                        <li>Email: <a href="mailto:contact@elegance.com" class="hover:text-brand-gold-400">contact@elegance.com</a></li>
+                        <li>WhatsApp: <a href="https://wa.me/628123456789" class="hover:text-brand-gold-400" target="_blank">+62 812 3456 789</a></li>
+                    </ul>
+                    <div class="flex space-x-4 mt-4">
+                        <!-- Link Sosial Media (Ganti dengan handle Anda) -->
+                        <a href="https://instagram.com/yourhandle" target="_blank" class="text-gray-400 hover:text-brand-gold-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.779 1.624 4.938 4.887.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.159 3.264-1.686 4.792-4.938 4.938-1.265.058-1.645.069-4.849.069-3.205 0-3.584-.012-4.849-.069-3.264-.158-4.792-1.686-4.938-4.938-.058-1.265-.069-1.645-.069-4.849 0-3.204.012-3.584.069-4.849.159-3.251 1.687-4.779 4.938-4.938 1.265-.058 1.644-.07 4.849-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.359.201-6.78 2.623-6.981 6.982-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.073 4.948.201 4.359 2.623 6.78 6.982 6.981 1.28.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.201 6.782-2.623 6.981-6.981.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.781-6.981-6.981-1.281-.058-1.689-.072-4.948-.072zM12 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zM18.406 5.606c-.796 0-1.442.646-1.442 1.442s.646 1.442 1.442 1.442 1.442-.646 1.442-1.442-.646-1.442-1.442-1.442z"/></svg>
+                        </a>
+                        <a href="https://facebook.com/yourhandle" target="_blank" class="text-gray-400 hover:text-brand-gold-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.167c0-.955.192-1.333 1.542-1.333h2.458v-4h-3.419c-3.711 0-4.581 2.848-4.581 4.333v2.667z"/></svg>
+                        </a>
+                        <a href="https://twitter.com/yourhandle" target="_blank" class="text-gray-400 hover:text-brand-gold-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.793-1.574 2.163-2.722-.951.554-2.005.959-3.127 1.184-1.782-1.921-4.869-1.994-6.843-.153-1.666 1.517-2.083 4.093-1.034 6.014-3.535-.178-6.64-1.868-8.736-4.43c-.368.634-.581 1.371-.581 2.155 0 1.491.751 2.81 1.897 3.592-.7-.022-1.353-.217-1.926-.53v.033c0 2.083 1.488 3.818 3.464 4.218-.363.098-.748.15-1.144.15-.28 0-.555-.027-.82-.08.557 1.716 2.176 2.955 4.09 2.991-1.474 1.156-3.336 1.849-5.36 1.849-.348 0-.693-.021-1.03-.06 1.914 1.237 4.195 1.967 6.643 1.967 7.96 0 12.01-6.586 12.01-12.35 0-.188-.005-.375-.013-.562 1.055-.762 1.979-1.714 2.709-2.813z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <!-- Kolom 4: Pendaftaran Newsletter -->
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Newsletter</h4>
+                    <p class="text-sm text-gray-400 mb-4">Dapatkan akses eksklusif ke rilis parfum baru.</p>
+                    <input type="email" placeholder="Email Anda" class="w-full p-3 bg-black border border-zinc-700 text-white rounded focus:border-brand-gold-400" />
+                    <button class="w-full mt-3 px-6 py-2 bg-brand-gold-400 text-black rounded-full text-sm font-semibold hover:bg-brand-gold-300 transition-colors">Daftar</button>
+                </div>
+            </div>
+            <div class="text-center text-xs text-gray-600 mt-12 border-t border-zinc-800 pt-6">
+                <p>&copy; 2024 ÉLÉGANCE. All rights reserved. | Dirancang untuk Kemewahan Niche Parfum.</p>
+                <!-- Area untuk menempatkan domain Anda saat go-live -->
+                <p class="mt-2 text-brand-gold-400 font-semibold uppercase tracking-widest">
+                    <a href="http://www.NAMA-DOMAIN-ANDA.com" target="_blank">www.NAMA-DOMAIN-ANDA.com</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LENGKAP -->
+    <script>
+        // ==========================================
+        // 1. DATA APLIKASI (Simulasi Database Produk)
+        // ==========================================
+        const products = [
+            { id: 1, name: "Regal Oud", price: 5500000, category: "Oud", isFeatured: true, 
+              desc: "Parfum istimewa dengan Oud Laos yang berusia 50 tahun, diperkaya dengan sentuhan saffron India dan mawar Turki. Aroma ini mewakili kekuasaan dan kemewahan abadi.",
+              image: "https://images.unsplash.com/photo-1541604115160-5d6664903565?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              notes: { top: "Bergamot, Saffron", middle: "Rose, Cedarwood", base: "Laotian Oud, Ambergris, Tonka Bean" },
+              rating: 4.9
+            },
+            { id: 2, name: "Sultan Vetiver", price: 4800000, category: "Chypré", isFeatured: true, 
+              desc: "Vetiver Haiti yang kaya, dibalut dengan rempah-rempah yang hangat dan sentuhan cokelat pahit. Sangat maskulin, halus, dan berkelas tinggi.",
+              image: "https://images.unsplash.com/photo-1628126742512-a7f1e56a4270?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              notes: { top: "Grapefruit, Black Pepper", middle: "Haitian Vetiver, Praline", base: "Oakmoss, Cedar" },
+              rating: 4.7
+            },
+            { id: 3, name: "Velvet Gardenia", price: 3900000, category: "Floral", isFeatured: true, 
+              desc: "Aroma Gardenia yang lembut dan krem, diperkuat oleh Tuberose dan Jasmine Sambac. Sebuah esensi keanggunan wanita yang tak tertandingi.",
+              image: "https://images.unsplash.com/photo-1547820543-c0d12e6c641d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              notes: { top: "Neroli, Pink Pepper", middle: "Gardenia, Tuberose, Jasmine", base: "Sandalwood, Vanilla" },
+              rating: 4.8
+            },
+            { id: 4, name: "Celestial Amber", price: 6200000, category: "Ambrée", isFeatured: false, 
+              desc: "Ambra abu-abu yang diambil secara etis, dicampur dengan madu dan rempah-rempah Maroko yang manis. Hangat, sensual, dan memabukkan.",
+              image: "https://images.unsplash.com/photo-1628126742512-a7f1e56a4270?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              notes: { top: "Sichuan Pepper, Cardamom", middle: "Honey, Patchouli", base: "Ambergris, Benzoin" },
+              rating: 4.9
+            },
+            { id: 5, name: "Phantom Musk", price: 3500000, category: "Musk", isFeatured: false, 
+              desc: "Aroma musk putih yang bersih dan halus, memberikan kesan 'kulit kedua' yang mewah dan intim.",
+              image: "https://images.unsplash.com/photo-1541604115160-5d6664903565?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+              notes: { top: "Aldehydes, Iris", middle: "White Musk, Rose Petals", base: "Ambroxan, Cedar" },
+              rating: 4.5
+            },
+        ];
+        
+        let cart = JSON.parse(localStorage.getItem('eleganceCart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('eleganceWishlist')) || [];
+        let currentProductModal = null;
+
+        // ==========================================
+        // 2. UTILITY & NAVIGATION
+        // ==========================================
+        
+        // Format Rupiah
+        function formatRupiah(number) {
+            return 'Rp ' + (number || 0).toLocaleString('id-ID');
+        }
+
+        // Tampilkan Bintang Rating
+        function renderStars(rating) {
+            const roundedRating = Math.round(rating * 2) / 2;
+            let starsHtml = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= roundedRating) {
+                    starsHtml += `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-500 fill-current" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.62-.921 1.92 0l1.255 3.864 4.062.294c.974.07 1.365 1.258.62 1.879l-3.235 2.502 1.255 3.864c.3.921-.755 1.688-1.54 1.127l-3.235-2.502-3.235 2.502c-.785.561-1.84-.199-1.54-1.127l1.255-3.864-3.235-2.502c-.745-.621-.354-1.809.62-1.879l4.062-.294 1.255-3.864z"/></svg>`;
+                } else if (i - 0.5 === roundedRating) {
+                    starsHtml += `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-yellow-500" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2.553a1 1 0 00-1.788 0l-1.255 3.864-4.062.294c-.974.07-1.365 1.258-.62 1.879l3.235 2.502-1.255 3.864c-.3.921.755 1.688 1.54 1.127l3.235-2.502 3.235 2.502c.785.561 1.84-.199 1.54-1.127l-1.255-3.864 3.235-2.502c.745-.621.354-1.809-.62-1.879l-4.062-.294L10.894 2.553zM10 13.414L7.758 11.66c-.6-.465-1.428-.465-2.028 0L3 13.586V6.414L4.242 5.16c.6-.465 1.428-.465 2.028 0L10 8.586l3.73-3.426c.6-.465 1.428-.465 2.028 0L17 6.414v7.172l-2.73-1.926c-.6-.465-1.428-.465-2.028 0L10 13.414z" clip-rule="evenodd"/></svg>`;
+                } else {
+                    starsHtml += `<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gray-700" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.62-.921 1.92 0l1.255 3.864 4.062.294c.974.07 1.365 1.258.62 1.879l-3.235 2.502 1.255 3.864c.3.921-.755 1.688-1.54 1.127l-3.235-2.502-3.235 2.502c-.785.561-1.84-.199-1.54-1.127l1.255-3.864-3.235-2.502c-.745-.621-.354-1.809.62-1.879l4.062-.294 1.255-3.864z"/></svg>`;
+                }
+            }
+            return starsHtml;
+        }
+
+        // Tampilkan Notifikasi (Toast)
+        function showNotification(message) {
+            let notification = document.getElementById('notification');
+            if (!notification) return;
+
+            notification.textContent = message;
+            notification.classList.remove('opacity-0', 'translate-x-full');
+            notification.classList.add('opacity-100', 'translate-x-0');
+
+            setTimeout(() => {
+                notification.classList.remove('opacity-100', 'translate-x-0');
+                notification.classList.add('opacity-0', 'translate-x-full');
+            }, 3000);
+        }
+
+        // Navigasi Halaman
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo(0, 0); 
+
+                // Update konten jika halaman terkait
+                if (pageId === 'cart') renderCart();
+                if (pageId === 'wishlist') renderWishlist();
+            }
+        }
+
+        // ==========================================
+        // 3. LOGIKA CART (Keranjang)
+        // ==========================================
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+                showNotification(`${product.name} diperbarui di keranjang.`);
+            } else {
+                cart.push({ ...product, quantity: 1 });
+                showNotification(`${product.name} telah ditambahkan ke keranjang.`);
+            }
+            
+            localStorage.setItem('eleganceCart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            const product = products.find(p => p.id === productId);
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('eleganceCart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+            showNotification(`${product.name} telah dihapus dari keranjang.`);
+        }
+
+        function changeQuantity(productId, delta) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                    return;
+                }
+                localStorage.setItem('eleganceCart', JSON.stringify(cart));
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartSummary = document.getElementById('cart-summary');
+            const emptyMessage = document.getElementById('empty-cart-message');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                cartSummary.classList.add('hidden');
+                emptyMessage.classList.remove('hidden');
+                return;
+            }
+
+            emptyMessage.classList.add('hidden');
+            cartSummary.classList.remove('hidden');
+
+            let subtotal = 0;
+            const itemsHtml = cart.map(item => {
+                const totalItemPrice = item.price * item.quantity;
+                subtotal += totalItemPrice;
+                return `
+                    <div class="flex items-center p-4 bg-zinc-800 rounded-lg shadow-md border border-zinc-700">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded mr-4">
+                        <div class="flex-grow">
+                            <h3 class="text-lg font-semibold text-brand-gold-400">${item.name}</h3>
+                            <p class="text-sm text-gray-400">${formatRupiah(item.price)} x ${item.quantity}</p>
+                            <p class="text-base font-bold text-white mt-1">${formatRupiah(totalItemPrice)}</p>
+                        </div>
+                        <div class="flex items-center space-x-2 mr-4">
+                            <button onclick="changeQuantity(${item.id}, -1)" class="w-8 h-8 bg-black border border-zinc-700 text-white rounded-full hover:bg-zinc-700 transition-colors">-</button>
+                            <span class="w-6 text-center text-white">${item.quantity}</span>
+                            <button onclick="changeQuantity(${item.id}, 1)" class="w-8 h-8 bg-black border border-zinc-700 text-white rounded-full hover:bg-zinc-700 transition-colors">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-400 transition-colors ml-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3" /></svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            cartItemsContainer.innerHTML = itemsHtml;
+            document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
+        }
+
+        // ==========================================
+        // 4. LOGIKA WISHLIST
+        // ==========================================
+
+        function toggleWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const index = wishlist.indexOf(productId);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showNotification(`${product.name} dihapus dari Wishlist.`);
+            } else {
+                wishlist.push(productId);
+                showNotification(`${product.name} ditambahkan ke Wishlist.`);
+            }
+
+            localStorage.setItem('eleganceWishlist', JSON.stringify(wishlist));
+            renderWishlist();
+            if (currentProductModal) updateWishlistButton(); // Update tombol jika modal terbuka
+        }
+
+        function renderWishlist() {
+            const wishlistContainer = document.getElementById('wishlist-list');
+            const emptyMessage = document.getElementById('empty-wishlist-message');
+            
+            const wishlistItems = products.filter(p => wishlist.includes(p.id));
+
+            if (wishlistItems.length === 0) {
+                wishlistContainer.innerHTML = '';
+                emptyMessage.classList.remove('hidden');
+                return;
+            }
+
+            emptyMessage.classList.add('hidden');
+            
+            const itemsHtml = wishlistItems.map(p => `
+                <div class="product-card bg-zinc-900 rounded-xl shadow-xl p-5 border border-brand-gold-400/10 hover:border-brand-gold-400/50 transition-all cursor-pointer animate-fade-in-up" data-category="${p.category}" onclick="openModal(${p.id})">
+                    <div class="relative">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-48 object-cover rounded-lg mb-4">
+                        <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" class="absolute top-2 right-2 text-brand-red p-2 bg-black/50 rounded-full hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </button>
+                    </div>
+                    <!-- Rating Stars -->
+                    <div class="flex items-center mb-2">${renderStars(p.rating)}</div>
+                    <h3 class="text-xl font-serif text-brand-gold-400 font-semibold mb-1">${p.name}</h3>
+                    <p class="text-sm text-gray-400 mb-3">${p.category}</p>
+                    <p class="text-lg font-bold text-white">${formatRupiah(p.price)}</p>
+                    <button onclick="event.stopPropagation(); addToCart(${p.id})" class="mt-4 w-full px-4 py-2 bg-brand-gold-400 text-black rounded-full text-sm font-semibold hover:bg-brand-gold-300 transition-colors">
+                        Tambahkan ke Keranjang
+                    </button>
+                </div>
+            `).join('');
+
+            wishlistContainer.innerHTML = itemsHtml;
+        }
+
+        function updateWishlistButton() {
+            const btn = document.getElementById('modal-wishlist-btn');
+            if (!btn || !currentProductModal) return;
+
+            const isInWishlist = wishlist.includes(currentProductModal.id);
+            btn.className = isInWishlist
+                ? 'text-brand-red p-3 rounded-full border border-brand-red hover:scale-110 transition-transform'
+                : 'text-gray-400 p-3 rounded-full border border-zinc-700 hover:text-brand-red hover:border-brand-red transition-colors';
+        }
+
+        // ==========================================
+        // 5. MODAL & PRODUCT RENDERING
+        // ==========================================
+
+        function renderProducts() {
+            const productListContainer = document.getElementById('product-list');
+            const unggulanContainer = document.getElementById('unggulan-container');
+            
+            // Render Daftar Produk
+            const allProductsHtml = products.map(p => `
+                <div class="product-card bg-zinc-900 rounded-xl shadow-xl p-5 border border-brand-gold-400/10 hover:border-brand-gold-400/50 transition-all cursor-pointer animate-fade-in-up" data-category="${p.category}" onclick="openModal(${p.id})">
+                    <div class="relative">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-56 object-cover rounded-lg mb-4">
+                        <button onclick="event.stopPropagation(); toggleWishlist(${p.id})" class="absolute top-2 right-2 text-gray-400 p-2 bg-black/50 rounded-full hover:text-brand-red hover:scale-110 transition-transform">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        </button>
+                    </div>
+                    <!-- Rating Stars -->
+                    <div class="flex items-center mb-2">${renderStars(p.rating)}</div>
+                    <h3 class="text-2xl font-serif text-brand-gold-400 font-semibold mb-1">${p.name}</h3>
+                    <p class="text-sm text-gray-400 mb-3">${p.category}</p>
+                    <p class="text-xl font-bold text-white">${formatRupiah(p.price)}</p>
+                </div>
+            `).join('');
+            productListContainer.innerHTML = allProductsHtml;
+
+            // Render Produk Unggulan (Halaman Beranda)
+            const featuredProductsHtml = products.filter(p => p.isFeatured).map(p => `
+                <div class="product-card bg-zinc-900 rounded-xl shadow-xl p-5 border border-brand-gold-400/10 hover:border-brand-gold-400/50 transition-all cursor-pointer animate-fade-in-up" onclick="openModal(${p.id})">
+                    <img src="${p.image}" alt="${p.name}" class="w-full h-64 object-cover rounded-lg mb-4">
+                    <!-- Rating Stars -->
+                    <div class="flex items-center justify-center mb-2">${renderStars(p.rating)}</div>
+                    <h3 class="text-2xl font-serif text-brand-gold-400 font-semibold mb-1">${p.name}</h3>
+                    <p class="text-sm text-gray-400 mb-3">${p.category}</p>
+                    <p class="text-xl font-bold text-white">${formatRupiah(p.price)}</p>
+                </div>
+            `).join('');
+            unggulanContainer.innerHTML = featuredProductsHtml;
+
+            // Attach filter listeners
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const filter = e.target.getAttribute('data-filter');
+                    filterProducts(filter, button);
+                });
+            });
+        }
+
+        function filterProducts(filter, clickedButton) {
+            // Hapus highlight border dari pencarian sebelumnya
+            document.querySelectorAll('.product-card').forEach(card => card.style.border = '1px solid rgba(201, 168, 122, 0.1)');
+
+            document.querySelectorAll('#product-list .product-card').forEach(card => {
+                const category = card.getAttribute('data-category');
+                if (filter === 'all' || category === filter) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-gold-400', 'text-black');
+                btn.classList.add('bg-zinc-800', 'text-white');
+            });
+            clickedButton.classList.remove('bg-zinc-800', 'text-white');
+            clickedButton.classList.add('bg-brand-gold-400', 'text-black');
+        }
+
+
+        function openModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            currentProductModal = product;
+            
+            document.getElementById('modal-image').src = product.image;
+            document.getElementById('modal-image').alt = product.name;
+            document.getElementById('modal-name').textContent = product.name;
+            document.getElementById('modal-category').textContent = product.category;
+            document.getElementById('modal-price').textContent = formatRupiah(product.price);
+            document.getElementById('modal-description').textContent = product.desc;
+            document.getElementById('modal-notes-top').textContent = product.notes.top;
+            document.getElementById('modal-notes-middle').textContent = product.notes.middle;
+            document.getElementById('modal-notes-base').textContent = product.notes.base;
+
+            // Render Rating
+            document.getElementById('modal-rating').innerHTML = renderStars(product.rating) + 
+                '<span class="ml-2 text-sm text-gray-400">(4.8 / 5 dari 128 Ulasan)</span>'; // Simulasi count
+            
+            updateWishlistButton(); // Update status tombol Wishlist di modal
+            
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+            currentProductModal = null;
+        }
+
+        // ==========================================
+        // 6. LOGIKA PENCARIAN CANGGIH
+        // ==========================================
+        function toggleSearchModal() {
+            const modal = document.getElementById('search-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            } else {
+                document.getElementById('autocomplete-results').classList.add('hidden');
+                document.getElementById('search-input').value = '';
+            }
+        }
+
+        function handleSearchInput() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const resultsContainer = document.getElementById('autocomplete-results');
+
+            if (query.length < 2) {
+                resultsContainer.classList.add('hidden');
+                resultsContainer.innerHTML = '';
+                return;
+            }
+
+            const filteredProducts = products.filter(p => 
+                p.name.toLowerCase().includes(query) || 
+                p.category.toLowerCase().includes(query) ||
+                p.notes.top.toLowerCase().includes(query) ||
+                p.notes.middle.toLowerCase().includes(query) ||
+                p.notes.base.toLowerCase().includes(query)
+            ).slice(0, 5); // Ambil 5 hasil teratas
+
+            if (filteredProducts.length > 0) {
+                const resultsHtml = filteredProducts.map(p => `
+                    <div onclick="performSearch('${p.name}')" class="p-3 text-white hover:bg-zinc-800 cursor-pointer border-b border-zinc-800 last:border-b-0">
+                        <span class="font-semibold text-brand-gold-400">${p.name}</span> <span class="text-sm text-gray-400">(${p.category})</span>
+                    </div>
+                `).join('');
+                resultsContainer.innerHTML = resultsHtml;
+                resultsContainer.classList.remove('hidden');
+            } else {
+                resultsContainer.innerHTML = '<div class="p-3 text-gray-500 text-sm">Tidak ada hasil ditemukan.</div>';
+                resultsContainer.classList.remove('hidden');
+            }
+        }
+
+        function performSearch(query) {
+            toggleSearchModal(); // Tutup modal pencarian
+            
+            // Pindah ke halaman produk
+            showPage('produk'); 
+
+            // Simulasi filter/highlight produk (Dalam implementasi nyata akan memuat hasil dari server)
+            showNotification(`Menampilkan hasil pencarian untuk: "${query}"`);
+            
+            // Logika sederhana: sembunyikan semua dan tampilkan yang cocok (hanya visual di halaman)
+            document.querySelectorAll('#product-list .product-card').forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                if (cardText.includes(query.toLowerCase())) {
+                    card.classList.remove('hidden');
+                    card.style.border = '2px solid #c9a87a'; // Highlight
+                } else {
+                    card.classList.add('hidden');
+                    card.style.border = '1px solid rgba(201, 168, 122, 0.1)';
+                }
+            });
+
+            // Set tombol filter ke 'Semua' (kecuali implementasi full filter diperlukan)
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-gold-400', 'text-black');
+                btn.classList.add('bg-zinc-800', 'text-white');
+            });
+            document.querySelector('.filter-btn[data-filter="all"]').classList.add('bg-brand-gold-400', 'text-black');
+        }
+
+        // ==========================================
+        // 7. LOGIKA CHECKOUT LENGKAP
+        // ==========================================
+
+        let currentStep = 1;
+        let checkoutData = { shippingCost: 25000, shippingMethod: 'standard' };
+
+        // Fungsi untuk memulai checkout (Dipanggil dari tombol Checkout di halaman Cart)
+        function startCheckout() {
+            if (cart.length === 0) {
+                showNotification("Keranjang Anda kosong. Tidak dapat melanjutkan checkout.");
+                return;
+            }
+            currentStep = 1;
+            goToStep(currentStep);
+            showPage('checkout');
+        }
+
+        // Fungsi untuk mengontrol perpindahan langkah
+        function goToStep(step) {
+            if (step > currentStep && !validateStep(currentStep)) {
+                showNotification("Harap lengkapi semua bidang yang wajib diisi!");
+                return;
+            }
+
+            // Simpan data jika pindah ke langkah berikutnya
+            if (step > currentStep) saveStepData(currentStep);
+
+            currentStep = step;
+            
+            // Sembunyikan semua langkah, lalu tampilkan langkah yang aktif
+            document.querySelectorAll('.checkout-step').forEach(el => el.classList.add('hidden'));
+            const targetStepEl = document.getElementById(`step-${step}`);
+            if(targetStepEl) targetStepEl.classList.remove('hidden');
+
+            // Update progress bar
+            document.querySelectorAll('[id^="step-"][id$="-title"]').forEach((title, index) => {
+                const stepNum = index + 1;
+                const bar = title.querySelector('div');
+                
+                title.classList.remove('text-brand-gold-400', 'font-bold', 'text-gray-600');
+                bar.classList.remove('bg-brand-gold-400', 'bg-zinc-700');
+
+                if (stepNum < step) {
+                    title.classList.add('text-brand-gold-400');
+                    bar.classList.add('bg-brand-gold-400');
+                } else if (stepNum === step) {
+                    title.classList.add('text-brand-gold-400', 'font-bold');
+                    bar.classList.add('bg-brand-gold-400');
+                } else {
+                    title.classList.add('text-gray-600');
+                    bar.classList.add('bg-zinc-700');
+                }
+            });
+
+            // Update data jika pindah ke Review
+            if (step === 4) {
+                collectDataForReview();
+            }
+        }
+
+        // Validasi Sederhana
+        function validateStep(step) {
+            if (step === 1) {
+                const email = document.getElementById('email').value.trim();
+                const name = document.getElementById('name').value.trim();
+                const address = document.getElementById('address').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                return email !== '' && name !== '' && address !== '' && phone !== '';
+            }
+            return true;
+        }
+
+        // Simpan data dari langkah saat ini
+        function saveStepData(step) {
+            if (step === 1) {
+                checkoutData.email = document.getElementById('email').value;
+                checkoutData.name = document.getElementById('name').value;
+                checkoutData.address = document.getElementById('address').value;
+                checkoutData.phone = document.getElementById('phone').value;
+            } else if (step === 2) {
+                const selectedShipping = document.querySelector('input[name="shipping-method"]:checked');
+                checkoutData.shippingMethod = selectedShipping.value;
+                checkoutData.shippingCost = parseInt(selectedShipping.getAttribute('data-cost'));
+            } else if (step === 3) {
+                const selectedPayment = document.querySelector('input[name="payment-method"]:checked');
+                checkoutData.paymentMethod = selectedPayment.value;
+            }
+        }
+
+        // Fungsi pengumpulan data untuk langkah review (Step 4)
+        function collectDataForReview() {
+            saveStepData(1);
+            saveStepData(2);
+            saveStepData(3);
+            
+            // Calculation
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            checkoutData.subtotal = subtotal;
+            
+            // Cek Gratis Pengiriman
+            let finalShippingCost = checkoutData.shippingCost;
+            if (subtotal >= 5000000 && checkoutData.shippingMethod === 'standard') {
+                finalShippingCost = 0; 
+            }
+            checkoutData.shippingCost = finalShippingCost;
+            checkoutData.total = subtotal + checkoutData.shippingCost;
+
+            // Render Review Content
+            document.getElementById('review-name').textContent = checkoutData.name;
+            document.getElementById('review-email').textContent = checkoutData.email;
+            document.getElementById('review-address').textContent = checkoutData.address;
+            document.getElementById('review-payment-method').textContent = checkoutData.paymentMethod.toUpperCase().replace('CARD', 'Kartu Kredit/Debit').replace('BANK', 'Transfer Bank').replace('EWALLET', 'E-Wallet');
+
+            document.getElementById('review-subtotal').textContent = formatRupiah(checkoutData.subtotal);
+            
+            const shippingTypeEl = document.querySelector(`input[name="shipping-method"][value="${checkoutData.shippingMethod}"]`);
+            if (shippingTypeEl) {
+                document.getElementById('review-shipping-type').textContent = shippingTypeEl.nextElementSibling.querySelector('span').textContent.replace(/\s*\(.*\)/, '');
+            } else {
+                document.getElementById('review-shipping-type').textContent = 'Tidak Ditemukan';
+            }
+
+            document.getElementById('review-shipping-cost').textContent = (checkoutData.shippingCost === 0) ? "Gratis" : formatRupiah(checkoutData.shippingCost);
+            document.getElementById('review-total').textContent = formatRupiah(checkoutData.total);
+            
+            const reviewItemsContainer = document.getElementById('review-items');
+            reviewItemsContainer.innerHTML = cart.map(item => `
+                <div class="flex justify-between items-center text-sm text-gray-300">
+                    <span>${item.name} (${item.quantity}x)</span>
+                    <span>${formatRupiah(item.price * item.quantity)}</span>
+                </div>
+            `).join('');
+        }
+
+        // Fungsi simulasi penempatan pesanan (Place Order/Transaction)
+        function placeOrder() {
+            showNotification("Memproses pembayaran...");
+            
+            setTimeout(() => {
+                // 1. Kosongkan keranjang
+                cart = [];
+                localStorage.setItem('eleganceCart', JSON.stringify(cart));
+                updateCartCount();
+
+                // 2. Isi email di layar sukses
+                document.getElementById('order-email').textContent = checkoutData.email;
+
+                // 3. Pindah ke halaman sukses (Step 5)
+                goToStep(5);
+                
+                showNotification("Transaksi Berhasil! Pesanan Anda telah dikonfirmasi.");
+            }, 1500); // Simulasi delay proses pembayaran
+        }
+
+        // ==========================================
+        // 8. LOGIKA CHATBOT
+        // ==========================================
+        function toggleChatbot() {
+            const chatbotWindow = document.getElementById('chatbot-window');
+            chatbotWindow.classList.toggle('hidden');
+            document.getElementById('chatbot-toggle').classList.remove('animate-pulse-slow');
+        }
+
+        function sendChatbotMessage() {
+            const input = document.getElementById('chatbot-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // Tampilkan pesan pengguna
+            appendMessage(message, 'user');
+            input.value = '';
+
+            // Tampilkan typing indicator
+            const typingIndicator = appendMessage('...', 'ai');
+            
+            // Simulasi respons AI
+            setTimeout(() => {
+                typingIndicator.remove();
+                let response = '';
+                const lowerCaseMessage = message.toLowerCase();
+
+                if (lowerCaseMessage.includes('pengiriman')) {
+                    response = 'Kami menawarkan pengiriman standar (Gratis untuk order di atas Rp 5 Juta) dan Royal Messenger (1 Hari) untuk layanan premium. Alamat Anda akan dikonfirmasi di tahap checkout.';
+                } else if (lowerCaseMessage.includes('pembayaran')) {
+                    response = 'Kami menerima Kartu Kredit/Debit, Transfer Bank (Virtual Account), dan E-Wallet (OVO, Dana, dll.). Semua transaksi aman dan terenkripsi (SSL Secured).';
+                } else if (lowerCaseMessage.includes('regal oud')) {
+                    response = 'Regal Oud adalah mahakarya Oud Laos berusia 50 tahun. Anda dapat melihat detail lengkapnya di halaman koleksi kami, atau ketik "Beli Regal Oud" untuk menambahkannya ke keranjang.';
+                } else if (lowerCaseMessage.includes('wishlist')) {
+                    response = 'Wishlist Anda adalah tempat sempurna untuk menyimpan parfum favorit. Anda dapat mengaksesnya melalui ikon hati di menu navigasi.';
+                } else if (lowerCaseMessage.includes('tolong') || lowerCaseMessage.includes('bantuan')) {
+                    response = 'Tentu, silakan sebutkan kata kunci seperti "pengiriman", "pembayaran", atau nama parfum yang Anda cari. Saya siap membantu!';
+                } else {
+                    response = 'Mohon maaf, saya adalah asisten simulasi. Untuk pertanyaan lain, silakan hubungi kontak support kami di Footer.';
+                }
+
+                appendMessage(response, 'ai');
+            }, 1000); 
+        }
+
+        function appendMessage(text, sender) {
+            const messagesContainer = document.getElementById('chatbot-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `text-sm p-2 rounded-lg max-w-[80%] ${
+                sender === 'user' 
+                ? 'bg-brand-gold-400 text-black self-end ml-auto' 
+                : 'bg-zinc-800 text-gray-200 self-start'
+            }`;
+            messageDiv.textContent = text;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            return messageDiv; // Return element for typing indicator removal
+        }
+
+        // ==========================================
+        // 9. INISIALISASI BACKGROUND BINTANG
+        // ==========================================
+        
+        // Inisialisasi Star Background
+        function initializeStarBackground() {
+            const skyContainer = document.getElementById('night-sky-background');
+            
+            // 1. Bintang Berkelip dengan Variasi
+            for (let i = 0; i < 300; i++) {
+                const star = document.createElement('div');
+                
+                // Pilih jenis bintang secara acak
+                const starTypes = ['small', 'medium', 'large', 'gold'];
+                const starType = starTypes[Math.floor(Math.random() * starTypes.length)];
+                star.className = `star ${starType}`;
+                
+                // Posisi acak
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.left = `${Math.random() * 100}%`;
+                
+                // Durasi dan delay animasi yang bervariasi
+                const duration = Math.random() * 6 + 2; // 2-8 detik
+                const delay = Math.random() * 10; // 0-10 detik delay
+                star.style.setProperty('--twinkle-duration', `${duration}s`);
+                star.style.animationDelay = `${delay}s`;
+                
+                skyContainer.appendChild(star);
+            }
+            
+            // 2. Bintang Jatuh yang Lebih Dramatis
+            for (let j = 0; j < 8; j++) {
+                const shootingStar = document.createElement('div');
+                shootingStar.className = 'shooting-star';
+                
+                // Posisi awal acak
+                shootingStar.style.top = `${Math.random() * 40}%`;
+                shootingStar.style.left = `${Math.random() * 20}%`;
+                
+                // Durasi dan delay yang bervariasi
+                const shootingDuration = Math.random() * 3 + 2; // 2-5 detik
+                const shootingDelay = Math.random() * 30 + 10; // 10-40 detik delay
+                shootingStar.style.setProperty('--shooting-duration', `${shootingDuration}s`);
+                shootingStar.style.animationDelay = `${shootingDelay}s`;
+                
+                skyContainer.appendChild(shootingStar);
+            }
+            
+            // 3. Efek Konstelasi Mewah
+            createConstellation(skyContainer, 50, 20, 80, 40); // Konstelasi 1
+            createConstellation(skyContainer, 70, 60, 90, 80); // Konstelasi 2
+            createConstellation(skyContainer, 20, 70, 40, 90); // Konstelasi 3
+        }
+
+        // Fungsi untuk membuat konstelasi
+        function createConstellation(container, x1, y1, x2, y2) {
+            const constellation = document.createElement('div');
+            constellation.className = 'constellation';
+            
+            // Garis penghubung bintang
+            const line = document.createElement('div');
+            line.className = 'constellation-line';
+            
+            // Hitung panjang dan rotasi garis
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const length = Math.sqrt(dx * dx + dy * dy);
+            const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+            
+            line.style.width = `${length}%`;
+            line.style.top = `${y1}%`;
+            line.style.left = `${x1}%`;
+            line.style.transform = `rotate(${angle}deg)`;
+            
+            constellation.appendChild(line);
+            container.appendChild(constellation);
+            
+            // Tambahkan bintang di ujung konstelasi
+            const star1 = createConstellationStar(x1, y1);
+            const star2 = createConstellationStar(x2, y2);
+            
+            container.appendChild(star1);
+            container.appendChild(star2);
+        }
+
+        function createConstellationStar(x, y) {
+            const star = document.createElement('div');
+            star.className = 'star gold';
+            star.style.top = `${y}%`;
+            star.style.left = `${x}%`;
+            star.style.animationDuration = `${Math.random() * 4 + 3}s`;
+            star.style.animationDelay = `${Math.random() * 5}s`;
+            return star;
+        }
+
+        // ==========================================
+        // 10. INISIALISASI UTAMA
+        // ==========================================
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartCount();
+            renderWishlist();
+            initializeStarBackground();
+            
+            // Header scroll effect
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', function(){
+                if(window.scrollY > 50){
+                    header.classList.add('py-3','bg-black/90');
+                    header.classList.remove('py-5','bg-black/70');
+                } else {
+                    header.classList.remove('py-3','bg-black/90');
+                    header.classList.add('py-5','bg-black/70');
+                }
+            });
+
+            // Pastikan halaman awal adalah beranda
+            showPage('beranda');
+
+            // [BARU] Efek Parallax Mouse Move untuk Hero Section
+            const hero = document.getElementById('hero-section');
+            const heroContent = document.getElementById('hero-content');
+            if (hero && heroContent) {
+                hero.addEventListener('mousemove', (e) => {
+                    if (window.innerWidth < 768) return; // Nonaktifkan di mobile
+                    
+                    const { clientX, clientY, currentTarget } = e;
+                    const { clientWidth, clientHeight } = currentTarget;
+
+                    // Hitung posisi mouse dari -0.5 s/d 0.5
+                    const x = (clientX / clientWidth) - 0.5;
+                    const y = (clientY / clientHeight) - 0.5;
+
+                    // Kekuatan pergerakan (semakin kecil, semakin halus)
+                    const strength = 30; // 30px max movement
+
+                    // Terapkan transformasi
+                    heroContent.style.transform = `translate(${x * -strength}px, ${y * -strength}px)`;
+                });
+            }
+
+            // Listen for payment method change to show/hide card form
+            document.querySelectorAll('input[name="payment-method"]').forEach(radio => {
+                radio.addEventListener('change', () => {
+                    const cardForm = document.getElementById('card-form');
+                    if (radio.value === 'card') {
+                        cardForm.classList.remove('hidden');
+                    } else {
+                        cardForm.classList.add('hidden');
+                    }
+                });
+            });
+            // Initial check for card form
+            const initialPayment = document.querySelector('input[name="payment-method"]:checked');
+            if (initialPayment && initialPayment.value !== 'card') {
+                document.getElementById('card-form').classList.add('hidden');
+            }
+
+            // Listen for Enter key on chatbot input
+            document.getElementById('chatbot-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendChatbotMessage();
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
